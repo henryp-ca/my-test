@@ -1,0 +1,23 @@
+@import "primeicons/primeicons.css";
+@import "../node_modules/primeflex/primeflex.css";
+
+:root {
+  --card-border: 1px solid var(--p-surface-200);
+  --card-bg: var(--p-surface-0); 
+  --p-inputtext-invalid-border-color: #e24c4c;
+}
+
+body {
+  font-family: Nunito Sans, sans-serif;
+  height: 100vh;
+  margin: 0;
+  background: var(--p-surface-200);
+}
+
+.card {
+  background: var(--card-bg);
+  border: var(--card-border);
+  padding: 2rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}

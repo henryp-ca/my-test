@@ -1,0 +1,422 @@
+<div class="pf-container">
+
+  <!-- ── Form Header ───────────────────────────────────────────── -->
+  <div class="pf-header">
+    <div class="pf-header-left">
+      <div class="pf-flag-wordmark">
+        <svg class="pf-maple-leaf" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#cc0000"
+            d="M5 0.5 L5.6 2.7 L7.8 1.5 L6.7 3.5 L9 3.5 L7.3 5 L8 7 L5.5 5.8 L5.5 9.5 L4.5 9.5 L4.5 5.8 L2 7 L2.7 5 L1 3.5 L3.3 3.5 L2.2 1.5 L4.4 2.7 Z" />
+        </svg>
+        <div class="pf-wordmark">
+          <span>Government of Canada</span>
+          <span>Gouvernement du Canada</span>
+        </div>
+      </div>
+    </div>
+    <div class="pf-header-actions">
+      <p-button label="Save" severity="secondary" size="small" icon="pi pi-save" (onClick)="onSubmit()" />
+      <p-button label="Reset Form" severity="secondary" size="small" icon="pi pi-refresh" (onClick)="onReset()" />
+      <p-button label="Print Form" severity="secondary" size="small" icon="pi pi-print" />
+    </div>
+    <div class="pf-header-right">
+      <span class="pf-protected">PROTECTED WHEN COMPLETED - B</span>
+      <span class="pf-page">Page 1 of 6</span>
+    </div>
+  </div>
+
+  <!-- ── Form Title ─────────────────────────────────────────────── -->
+  <div class="pf-title-block">
+    <h1>ADULT SIMPLIFIED RENEWAL PASSPORT APPLICATION</h1>
+    <p>for eligible Canadians applying in Canada or the USA</p>
+    <div class="pf-warning">
+      <strong>Warning:</strong> Any false or misleading statement with respect to this application and any supporting
+      documentation, including the concealment of any material fact, may result in the refusal to issue a passport, the
+      revocation of a currently valid passport, and/or the imposition of a period of refusal of passport services, and
+      may be grounds for criminal prosecution as per subsection 57(2) of the Criminal Code (R.S.C. 1985, C-46).
+    </div>
+    <div class="pf-instructions">
+      Type or print in <strong>CAPITAL LETTERS</strong> using black or dark blue ink.<br />
+      <strong>Warning:</strong> The information you provide in section one (1) must be written exactly as it appears in
+      your previous passport. Otherwise, your application will be rejected and returned.
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" autocomplete="off" novalidate>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 1 – PERSONAL INFORMATION
+    ════════════════════════════════════════════════════════════ -->
+    <div class="pf-section">
+      <div class="pf-section-header">
+        <span class="pf-section-badge">1</span>
+        <span class="pf-section-title">PERSONAL INFORMATION (SEE INSTRUCTIONS, SECTION I)</span>
+        <p-button label="Read Instructions" severity="info" size="small" styleClass="pf-read-btn" />
+      </div>
+      <div class="pf-section-body">
+
+        <!-- Surname -->
+        <div class="pf-field-row">
+          <div class="pf-field pf-field--full">
+            <label class="pf-label">Surname (last name) as it appears in the most recent passport</label>
+            <input pInputText formControlName="surname"
+              [ngClass]="{ 'ng-invalid': isInvalid('surname'), 'ng-dirty': isInvalid('surname') }" />
+            @if (isInvalid('surname')) {
+            <small class="pf-error">Surname is required</small>
+            }
+          </div>
+        </div>
+
+        <!-- Given names -->
+        <div class="pf-field-row">
+          <div class="pf-field pf-field--full">
+            <label class="pf-label">Given name(s) as it appears in the most recent passport</label>
+            <input pInputText formControlName="givenNames"
+              [ngClass]="{ 'ng-invalid': isInvalid('givenNames'), 'ng-dirty': isInvalid('givenNames') }" />
+            @if (isInvalid('givenNames')) {
+            <small class="pf-error">Given name is required</small>
+            }
+          </div>
+        </div>
+
+        <!-- Former surnames -->
+        <div class="pf-field-row">
+          <div class="pf-field pf-field--full">
+            <label class="pf-label">All former surnames (including surname at birth if different from above. These will
+              not appear in the passport.)</label>
+            <input pInputText formControlName="formerSurnames" />
+          </div>
+        </div>
+
+        <!-- Parent surname + anticipated travel -->
+        <div class="pf-field-row">
+          <div class="pf-field pf-field--flex3">
+            <label class="pf-label">Surname of parent(s) at their birth</label>
+            <input pInputText formControlName="parentSurname" />
+          </div>
+          <div class="pf-anticipated-box">
+            <div class="pf-anticipated-title">Anticipated date of travel</div>
+            <p>It is recommended that you do not finalize travel plans until you receive the requested passport.</p>
+            <label class="pf-radio-inline">
+              <p-radiobutton formControlName="validity" value="unknown" />
+              <span>Unknown</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Place of birth -->
+        <div class="pf-field-row">
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Applicant's place of birth — City</label>
+            <input pInputText formControlName="birthCity" placeholder="City"
+              [ngClass]="{ 'ng-invalid': isInvalid('birthCity'), 'ng-dirty': isInvalid('birthCity') }" />
+            @if (isInvalid('birthCity')) {
+            <small class="pf-error">City of birth is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Country or Territory</label>
+            <p-select formControlName="birthCountry" [options]="countries" optionLabel="label" placeholder="Select…"
+              [ngClass]="{ 'ng-invalid': isInvalid('birthCountry'), 'ng-dirty': isInvalid('birthCountry') }" />
+            @if (isInvalid('birthCountry')) {
+            <small class="pf-error">Country is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex1">
+            <label class="pf-label">Prov./Terr./State (if applicable)</label>
+            <input pInputText formControlName="birthProvince" />
+          </div>
+        </div>
+
+        <!-- DOB / Sex / Eye colour / Height -->
+        <div class="pf-field-row pf-field-row--align-top">
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Date of birth as it appears in the previous passport (YYYY-MM-DD)</label>
+            <p-datepicker formControlName="dateOfBirth" dateFormat="yy-mm-dd" [showIcon]="true"
+              placeholder="YYYY-MM-DD"
+              [ngClass]="{ 'ng-invalid': isInvalid('dateOfBirth'), 'ng-dirty': isInvalid('dateOfBirth') }" />
+            @if (isInvalid('dateOfBirth')) {
+            <small class="pf-error">Date of birth is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex3">
+            <label class="pf-label">Sex as it appears in the previous passport</label>
+            <div class="pf-radio-group pf-radio-group--horizontal">
+              @for (opt of sexOptions; track opt.value) {
+              <label class="pf-radio-inline">
+                <p-radiobutton [inputId]="'sex-' + opt.value" formControlName="sex" [value]="opt.value" />
+                <span>{{ opt.label }}</span>
+              </label>
+              }
+            </div>
+            @if (isInvalid('sex')) {
+            <small class="pf-error">Sex is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Natural eye colour</label>
+            <p-select formControlName="eyeColour" [options]="eyeColours" optionLabel="label" placeholder="Select…"
+              [ngClass]="{ 'ng-invalid': isInvalid('eyeColour'), 'ng-dirty': isInvalid('eyeColour') }" />
+            @if (isInvalid('eyeColour')) {
+            <small class="pf-error">Eye colour is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex1">
+            <label class="pf-label">Height (cm or in)</label>
+            <div class="pf-height-row">
+              <input pInputText formControlName="height" placeholder="e.g. 176"
+                [ngClass]="{ 'ng-invalid': isInvalid('height'), 'ng-dirty': isInvalid('height') }" />
+              <p-select formControlName="heightUnit" [options]="heightUnits" optionLabel="label"
+                styleClass="pf-unit-select" />
+            </div>
+            @if (isInvalid('height')) {
+            <small class="pf-error">Height is required</small>
+            }
+          </div>
+        </div>
+
+        <!-- Current home address -->
+        <div class="pf-address-label">Current home address</div>
+        <div class="pf-field-row pf-field-row--address">
+          <div class="pf-field pf-field--number">
+            <label class="pf-label">Number</label>
+            <input pInputText formControlName="addressNumber"
+              [ngClass]="{ 'ng-invalid': isInvalid('addressNumber'), 'ng-dirty': isInvalid('addressNumber') }" />
+          </div>
+          <div class="pf-field pf-field--flex3">
+            <label class="pf-label">Street</label>
+            <input pInputText formControlName="addressStreet"
+              [ngClass]="{ 'ng-invalid': isInvalid('addressStreet'), 'ng-dirty': isInvalid('addressStreet') }" />
+          </div>
+          <div class="pf-field pf-field--apt">
+            <label class="pf-label">Apt.</label>
+            <input pInputText formControlName="addressApt" />
+          </div>
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">City</label>
+            <input pInputText formControlName="addressCity"
+              [ngClass]="{ 'ng-invalid': isInvalid('addressCity'), 'ng-dirty': isInvalid('addressCity') }" />
+          </div>
+          <div class="pf-field pf-field--prov">
+            <label class="pf-label">Prov./Terr./State</label>
+            <p-select formControlName="addressProvince" [options]="provinces" optionLabel="label" placeholder="–"
+              [ngClass]="{ 'ng-invalid': isInvalid('addressProvince'), 'ng-dirty': isInvalid('addressProvince') }" />
+          </div>
+          <div class="pf-field pf-field--postal">
+            <label class="pf-label">Postal/ZIP code</label>
+            <input pInputText formControlName="addressPostal"
+              [ngClass]="{ 'ng-invalid': isInvalid('addressPostal'), 'ng-dirty': isInvalid('addressPostal') }" />
+          </div>
+        </div>
+
+        <!-- Mailing address -->
+        <div class="pf-address-label">Mailing address (if different from current home address)</div>
+        <div class="pf-field-row pf-field-row--address">
+          <div class="pf-field pf-field--number">
+            <label class="pf-label">Number</label>
+            <input pInputText formControlName="mailingNumber" />
+          </div>
+          <div class="pf-field pf-field--flex3">
+            <label class="pf-label">Street</label>
+            <input pInputText formControlName="mailingStreet" />
+          </div>
+          <div class="pf-field pf-field--apt">
+            <label class="pf-label">Apt.</label>
+            <input pInputText formControlName="mailingApt" />
+          </div>
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">City</label>
+            <input pInputText formControlName="mailingCity" />
+          </div>
+          <div class="pf-field pf-field--prov">
+            <label class="pf-label">Prov./Terr./State</label>
+            <p-select formControlName="mailingProvince" [options]="provinces" optionLabel="label" placeholder="–" />
+          </div>
+          <div class="pf-field pf-field--postal">
+            <label class="pf-label">Postal/ZIP code</label>
+            <input pInputText formControlName="mailingPostal" />
+          </div>
+        </div>
+
+        <!-- Email & phones -->
+        <div class="pf-field-row">
+          <div class="pf-field pf-field--flex3">
+            <label class="pf-label">Email address</label>
+            <input pInputText formControlName="email" type="email" placeholder="example@domain.com"
+              [ngClass]="{ 'ng-invalid': isInvalid('email'), 'ng-dirty': isInvalid('email') }" />
+            @if (isInvalid('email')) {
+            <small class="pf-error">Enter a valid email</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Telephone (primary)</label>
+            <p-inputmask formControlName="phonePrimary" mask="9999999999" placeholder="__________"
+              [ngClass]="{ 'ng-invalid': isInvalid('phonePrimary'), 'ng-dirty': isInvalid('phonePrimary') }" />
+            @if (isInvalid('phonePrimary')) {
+            <small class="pf-error">Primary phone is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Telephone (other)</label>
+            <p-inputmask formControlName="phoneOther" mask="9999999999" placeholder="__________" />
+          </div>
+        </div>
+
+        <!-- Declaration + signature -->
+        <div class="pf-field-row pf-declaration-row">
+          <div class="pf-declaration-text">
+            <p><strong>Declaration</strong> — I solemnly declare that I am a Canadian citizen, that the photos enclosed
+              are original, unaltered and a true likeness of me, that all the statements made and the information
+              provided in this application, as well as any supporting documents, are true. I declare that I have read
+              and understood the Warning at the top of this page and the <em>Privacy Notice Statement</em> in
+              instructions, section K. I consent to the collection, use and disclosure of my personal information as
+              outlined in the Privacy Notice Statement.</p>
+            <div class="pf-checkbox-row">
+              <p-checkbox formControlName="declaration" [binary]="true" inputId="declaration" />
+              <label for="declaration">I have read and agree to the declaration above</label>
+            </div>
+            @if (isInvalid('declaration')) {
+            <small class="pf-error">You must agree to the declaration</small>
+            }
+          </div>
+          <div class="pf-signature-box">
+            <span class="pf-sign-instruction">Sign within border</span>
+            <div class="pf-signature-area"></div>
+            <span class="pf-sign-label">Signature (see instructions, section I)</span>
+          </div>
+        </div>
+
+        <!-- Date signed / location -->
+        <div class="pf-field-row">
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Date (YYYY-MM-DD)</label>
+            <p-datepicker formControlName="signatureDate" dateFormat="yy-mm-dd" [showIcon]="true"
+              placeholder="YYYY-MM-DD"
+              [ngClass]="{ 'ng-invalid': isInvalid('signatureDate'), 'ng-dirty': isInvalid('signatureDate') }" />
+            @if (isInvalid('signatureDate')) {
+            <small class="pf-error">Signature date is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex3">
+            <label class="pf-label">Signed at — City</label>
+            <input pInputText formControlName="signedAtCity"
+              [ngClass]="{ 'ng-invalid': isInvalid('signedAtCity'), 'ng-dirty': isInvalid('signedAtCity') }" />
+            @if (isInvalid('signedAtCity')) {
+            <small class="pf-error">City is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--prov">
+            <label class="pf-label">Prov./Terr./State</label>
+            <p-select formControlName="signedAtProvince" [options]="provinces" optionLabel="label" placeholder="–"
+              [ngClass]="{ 'ng-invalid': isInvalid('signedAtProvince'), 'ng-dirty': isInvalid('signedAtProvince') }" />
+            @if (isInvalid('signedAtProvince')) {
+            <small class="pf-error">Province is required</small>
+            }
+          </div>
+        </div>
+
+      </div><!-- /section-body -->
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 2 – MOST RECENT CANADIAN PASSPORT
+    ════════════════════════════════════════════════════════════ -->
+    <div class="pf-section">
+      <div class="pf-section-header">
+        <span class="pf-section-badge">2</span>
+        <span class="pf-section-title">MOST RECENT CANADIAN PASSPORT (SEE INSTRUCTIONS, SECTION J)</span>
+      </div>
+      <div class="pf-section-body">
+
+        <div class="pf-field-row">
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Passport number</label>
+            <input pInputText formControlName="passportNumber"
+              [ngClass]="{ 'ng-invalid': isInvalid('passportNumber'), 'ng-dirty': isInvalid('passportNumber') }" />
+            @if (isInvalid('passportNumber')) {
+            <small class="pf-error">Passport number is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Date of issue (YYYY-MM-DD)</label>
+            <p-datepicker formControlName="passportIssueDate" dateFormat="yy-mm-dd" [showIcon]="true"
+              placeholder="YYYY-MM-DD"
+              [ngClass]="{ 'ng-invalid': isInvalid('passportIssueDate'), 'ng-dirty': isInvalid('passportIssueDate') }" />
+            @if (isInvalid('passportIssueDate')) {
+            <small class="pf-error">Issue date is required</small>
+            }
+          </div>
+          <div class="pf-field pf-field--flex2">
+            <label class="pf-label">Date of expiry (YYYY-MM-DD)</label>
+            <p-datepicker formControlName="passportExpiryDate" dateFormat="yy-mm-dd" [showIcon]="true"
+              placeholder="YYYY-MM-DD"
+              [ngClass]="{ 'ng-invalid': isInvalid('passportExpiryDate'), 'ng-dirty': isInvalid('passportExpiryDate') }" />
+            @if (isInvalid('passportExpiryDate')) {
+            <small class="pf-error">Expiry date is required</small>
+            }
+          </div>
+        </div>
+
+        <p-divider />
+
+        <div class="pf-passport-notes">
+          <ul>
+            <li>Enclose any Canadian passport issued to you that is not expired.
+              <strong>If you cannot provide your most recent passport information, you cannot use this form.</strong>
+            </li>
+            <li>Would you like the previous passport returned to you?</li>
+          </ul>
+          <p class="pf-note"><strong>Note:</strong> If neither box is checked, the passport will not be returned and
+            will be securely destroyed.</p>
+        </div>
+
+        <div class="pf-radio-group pf-radio-group--vertical">
+          <label class="pf-radio-inline">
+            <p-radiobutton inputId="passport-return" formControlName="returnPassport" value="return" />
+            <span>&#10003; Yes, please return it to me.</span>
+          </label>
+          <label class="pf-radio-inline">
+            <p-radiobutton inputId="passport-destroy" formControlName="returnPassport" value="destroy" />
+            <span>No, please securely destroy it.</span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 3 – PERIOD OF VALIDITY
+    ════════════════════════════════════════════════════════════ -->
+    <div class="pf-section">
+      <div class="pf-section-header">
+        <span class="pf-section-badge">3</span>
+        <span class="pf-section-title">PERIOD OF VALIDITY (SEE INSTRUCTIONS, SECTION C)</span>
+      </div>
+      <div class="pf-section-body">
+        <div class="pf-field-row">
+          <div class="pf-field">
+            <span class="pf-label">Choose one (1) of the following periods of validity:</span>
+            <div class="pf-radio-group pf-radio-group--horizontal pf-validity-row">
+              <label class="pf-radio-inline">
+                <p-radiobutton inputId="validity-5" formControlName="validity" value="5" />
+                <span>5-year</span>
+              </label>
+              <span class="pf-or">or</span>
+              <label class="pf-radio-inline">
+                <p-radiobutton inputId="validity-10" formControlName="validity" value="10" />
+                <span>10-year</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Form Actions ──────────────────────────────────────────── -->
+    <div class="pf-actions">
+      <p-button label="Reset Form" icon="pi pi-refresh" severity="secondary" (onClick)="onReset()" />
+      <p-button label="Submit Application" icon="pi pi-send" type="submit" [disabled]="submitted() && !isFormValid()" />
+    </div>
+
+  </form>
+</div>

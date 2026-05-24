@@ -1,0 +1,45 @@
+<div class="flex justify-content-center">
+    <div class="card flex justify-content-center col-6">
+        <form novalidate>
+            <div class="formgrid grid">
+                <div class="field col-6">
+                    <label>Email:</label>
+                    <input pInputText type="email" [formField]="loginForm.email"
+                        [class.p-invalid]="loginForm.email().invalid() && loginForm.email().touched()"
+                        class="text-base text-color surface-overlay p-2 border-1 border-solid border-round appearance-none outline-none focus:border-primary w-full" />
+                    @if (loginForm.email().invalid() && loginForm.email().touched()) {
+                    <p-message severity="error" size="small" variant="simple">
+                        {{ loginForm.email().errors()[0]?.message }}
+                    </p-message>
+                    }
+                </div>
+                <div class="field col-6">
+                    <label for="password">Password:</label>
+                    <input id="password" pInputText type="password" [formField]="loginForm.password"
+                        [class.p-invalid]="loginForm.password().invalid() && loginForm.password().touched()"
+                        class="text-base text-color surface-overlay p-2 border-1 border-solid border-round appearance-none outline-none focus:border-primary w-full" />
+                    @if (loginForm.password().invalid() && loginForm.password().touched()) {
+                    <p-message severity="error" size="small" variant="simple">
+                        {{ loginForm.password().errors()[0]?.message }}
+                    </p-message>
+                    }
+                </div>
+                @for (note of loginForm.notes; track note) {
+
+                <div class="field col-12">
+                    <input pInputText [formField]="note" placeholder="Enter note"
+                        class="text-base text-color surface-overlay p-2 border-1 border-solid border-round appearance-none outline-none focus:border-primary" />
+                    <p-button (click)=" removeNote($index)" label="Remove" class="p-2"></p-button>
+                </div>
+                }
+                <div class="field col-12">
+                    <p-button (click)="addNote()" label="Add Note" severity="secondary"></p-button>
+                </div>
+                <div class="field col-12">
+                    <p-button (click)="submit()" icon="pi pi-check" label="Login" severity="success" iconPos="right">
+                    </p-button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
