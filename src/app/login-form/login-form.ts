@@ -13,7 +13,14 @@ import { SelectModule } from 'primeng/select';
 interface LoginData {
   email: string;
   password: string;
+  telephone: string;
+  selectedCategory: Category|null;
   notes: string[];
+}
+
+interface Category {
+  key: string;
+  name: string;
 }
 
 @Component({
@@ -27,8 +34,15 @@ export class LoginForm {
   loginModel = signal<LoginData>({
     email: '',
     password: '',
+    telephone: '',
+    selectedCategory: null,
     notes: ['note1', 'note2'],
   });
+  categories: Category[] = [
+    { key: 'cat1', name: 'Category 1' },
+    { key: 'cat2', name: 'Category 2' },
+    { key: 'cat3', name: 'Category 3' },
+  ];
   loginForm = form(this.loginModel, (schemaPath) => {
     required(schemaPath.email, {message: 'Email is required'});
     required(schemaPath.password, {message: 'Password is required'});
